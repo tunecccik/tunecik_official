@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тунечик сладенький официальный сайт</title>
+<style>
+  /* базовые оправдания вкуса */
+  @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;700&display=swap');
+
+  :root{
+    --bg1: #ff66b2;
+    --bg2: #7effa1;
+    --neon: #fff200;
+    --accent1: #ff0077;
+    --accent2: #00ffee;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: "Comic Neue", "Comic Sans MS", cursive;
+    background: #ffe6f2; /* НЕЖНЫЙ РОЗОВЫЙ */
+    color: #120012;
+}
+
+  /* flashing title bar */
+  .topbar{
+    text-align:center;
+    padding:18px;
+    border-bottom:6px dashed #fff;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.05);
+  }
+  .title{
+    font-size:48px;
+    letter-spacing:2px;
+    animation: pulse 1s infinite;
+    display:inline-block;
+    background: linear-gradient(90deg,#fff200,#ff66b2,#00ffee);
+    -webkit-background-clip: text;
+    color: transparent;
+    text-transform:uppercase;
+  }
+  @keyframes pulse{
+    0%{ transform:scale(1); filter: drop-shadow(0 0 0 #fff); }
+    50%{ transform:scale(1.06) rotate(-1deg); filter: drop-shadow(0 0 18px rgba(255,255,255,0.9)); }
+    100%{ transform:scale(1); filter: drop-shadow(0 0 0 #fff); }
+  }
+
+  /* marquee-style cringe line */
+  .marquee{
+    width:100%;
+    overflow:hidden;
+    white-space:nowrap;
+    box-sizing:border-box;
+    border-top:4px double #120012;
+    border-bottom:4px double #120012;
+    background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent);
+  }
+  .marquee span{
+    display:inline-block;
+    padding:12px 2%;
+    animation: scroll 12s linear infinite;
+    font-weight:700;
+    font-size:20px;
+  }
+  @keyframes scroll{
+    0%{ transform:translateX(100%); }
+    100%{ transform:translateX(-100%); }
+  }
+
+  .container{ padding:24px; max-width:1100px; margin:0 auto; }
+
+  .hero{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    margin:18px 0 36px;
+  }
+  .tuna-card{
+    flex:0 0 280px;
+    border:6px solid var(--accent1);
+    padding:12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.1));
+    text-align:center;
+    border-radius:18px;
+    transform: rotate(-3deg);
+    box-shadow: 12px 12px 0 rgba(0,0,0,0.06);
+  }
+  .tuna-emoji{ font-size:96px; filter: drop-shadow(2px 6px 6px rgba(0,0,0,0.2)); transform:translateY(-6px) rotate(6deg); }
+
+  .bio{
+    background: linear-gradient(90deg, rgba(255,255,255,0.08), rgba(0,0,0,0.02));
+    padding:18px;
+    border-radius:12px;
+    border:4px dashed rgba(0,0,0,0.06);
+    font-size:18px;
+    line-height:1.4;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .cringe-list{
+    display:flex;
+    gap:12px;
+    margin-top:12px;
+    flex-wrap:wrap;
+  }
+  .badge{
+    padding:8px 12px;
+    border-radius:999px;
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    color:#000;
+    font-weight:800;
+    transform:skewX(-8deg);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.12);
+  }
+
+  h2 { font-size:28px; margin:8px 0; text-transform:uppercase; }
+
+  /* gallery */
+/* minmax(160px,1fr) был слишком широким, уменьшаем до 120px */
+.gallery{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin-top:16px; }
+  .card{
+    min-height:120px;
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    padding:10px; color:#120012; font-weight:700;
+    border:4px solid rgba(0,0,0,0.06);
+  }
+  .card.small{ min-height:100px; }
+  
+  /* guestbook */
+  .guestbook{ margin-top:18px; background:rgba(255,255,255,0.06); padding:12px; border-radius:10px; }
+  .guestbook textarea{ width:100%; height:70px; font-family:inherit; padding:8px; border-radius:8px; border:2px dashed #120012; resize:vertical; }
+  .btn{
+    display:inline-block;
+    margin-top:8px;
+    padding:10px 14px;
+    border-radius:10px;
+    border:none;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.12);
+    transform:translateY(0);
+    transition:transform .12s;
+  }
+  .btn:active{ transform:translateY(4px); box-shadow:none; }
+
+  .btn-pink{ background:var(--accent1); color:white; }
+  .btn-neon{ background:linear-gradient(90deg,#fff200,#00ffee); color:#120012; }
+
+  /* footer */
+  footer{ margin-top:36px; text-align:center; font-size:14px; opacity:0.85; }
+
+  /* blinking cursed text */
+  .blink {
+    animation: blink 1s step-end infinite;
+    font-weight:900;
+    color:#ff004c;
+  }
+  @keyframes blink {
+    50% { opacity:0; }
+  }
+
+  /* confetti (simple) */
+  .confetti { position:fixed; left:0; top:0; width:100%; height:0; pointer-events:none; z-index:999; }
+
+  /* responsive */
+  @media (max-width:720px){
+    .title{ font-size:34px; }
+    .tuna-emoji{ font-size:72px; }
+    .hero{ flex-direction:column; align-items:flex-start; }
+  }
+  
+  
+  /* ---- ИСПРАВЛЕННЫЕ СТИЛИ ДЛЯ ГАЛЕРЕИ (Подписи теперь видны) ---- */
+
+/* Стиль для самого изображения в галерее */
+.gallery-img {
+  width: 100%;
+  /* ИЗМЕНЕНИЕ: Убираем 100% height, чтобы изображение не растягивалось */
+  height: auto; 
+  /* ИЗМЕНЕНИЕ: Убираем 'cover' */
+  object-fit: contain; 
+  border-radius: 8px 8px 0 0; 
+  display: block; 
+}
+
+/* Стиль для подписи под изображением */
+.caption {
+  margin: 0;
+  padding: 8px;
+  background-color: rgba(255, 255, 255, 0.7); 
+  width: 100%;
+  box-sizing: border-box; 
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center; /* Центрируем подпись */
+  border-radius: 0 0 10px 10px; 
+  color: #120012; 
+}
+
+/* Изменим стиль карточки, чтобы она содержала картинку и подпись */
+.gallery .card {
+    display: block; 
+    align-items: unset;
+    justify-content: unset;
+    
+    min-height: 180px; 
+    
+    /* ФИКС: Ограничиваем максимальный размер карточки, чтобы они не были огромными */
+    max-width: 180px; 
+    
+    border-radius: 10px; 
+    overflow: hidden; 
+    padding: 0;
+}
+/* ------------------------------------------------------------------------ */
+  
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="title">Тунечик Сладенький — Легенда (официальна и заканадетельна)</div>
+  </div>
+
+  <div class="marquee"><span> Официальний сайт тунечика сладенького • ака срунечика • ака туреннчика </span></div>
+
+  <div class="container"> 
+  <div class="tuna-card" 
+       title="Тунечик — слишком крут" 
+       style="
+         padding:0; 
+         overflow:hidden;
+         /* 1. Позволяем обводке сжаться до размера изображения */
+         width: fit-content; 
+         /* 2. Центрируем карточку на странице */
+         margin: 0 auto 36px auto; 
+         /* 3. Уберем старую фиксированную ширину */
+         flex: unset; 
+       ">
+
+    <img src="главноефото.jpg" 
+         alt="Тунечик" 
+         style="
+           /* ФИКС: Уменьшаем ширину до 180px */
+           width: 180px; 
+           height: auto;
+           display: block;
+           border-radius: 12px;
+         ">
+
+  </div>
+
+
+      <div class="bio">
+        <h2>аба мне</h2>
+        <p> Здравстутри я — туненчик. Я зделаля етот сайт потому что срунечик — <span class="blink">ВЕЛИК🚲</span>. Ето профессианальный сайт созданий мной и только мной штоби у вас била вазможност немножка лутше меня узнат а также найти тута толька афициальние ссилки на маи соцсети групи ютуби и данат системи (машеники не дремлют ани уже полгода видают себя за турненчика штоби получит ваши денги! А тепер передем к знакомству вед я...</p>
+
+        <div class="cringe-list" aria-hidden="true">
+          <div class="badge">ГЕНИЙ</div>
+          <div class="badge">ВЛОГЕР</div>
+          <div class="badge">ИНФЛЮЕНСЕР</div>
+          <div class="badge">ХУДОЖНИК</div>
+          <div class="badge">РЕЖИСЕР</div>
+        </div>
+
+        <p style="margin-top:10px;">Туненчрик радился в райони саркандаугава в горади Рига и точная дата раждения нгеизвесна. В интернетиках существуют многа разних теорий как и кагда тунненчик пришол в етот мир но ето все фейки. Первае видио туненчникра датиравана 8 сриюля 2019 года с тех пор он всталь на пут гениальнава артхаунсава режисера и нахадился в поиски сваево стиля</p>
+      </div>
+    </div>
+
+    <section>
+      <h2>Дастижения</h2>
+      <div class="gallery">
+        <div class="card" style="background:linear-gradient(180deg,#fff7f0,#ffd6e6);">Самий популярний контентмекер в ру интерените а также заграницей</div>
+        <div class="card small" style="background:linear-gradient(180deg,#f0fff9,#b6ffe0);">522 паписика на ютуби</div>
+        <div class="card" style="background:linear-gradient(180deg,#fffef0,#fff1a6);">119 видио на канали</div>
+        <div class="card small" style="background:linear-gradient(180deg,#e9f0ff,#c6d7ff);">4 паписика в тилиграми</div>
+      </div>
+    </section>
+
+   <section>
+  <h2>Галерея даказивающая дастижения туненчнкиа</h2>
+  <div class="gallery" aria-live="polite">
+    
+    <div class="card" style="background: none; padding: 0;">
+      <img src="1.jpg" alt="туненрин на абложке" class="gallery-img">
+      <p class="caption">туненрин на абложке популярнава журнала</p>
+    </div>
+    
+    <div class="card" style="background: none; padding: 0;">
+      <img src="2.jpg" alt="тун в армии сешеа" class="gallery-img">
+      <p class="caption">тун в армии сешеа</p>
+    </div>
+    
+    <div class="card" style="background: none; padding: 0;">
+      <img src="3.jpg" alt="туненч в поисках награди" class="gallery-img">
+      <p class="caption">туненч в поисках награди лутши ютуб конал 2010</p>
+    </div>
+    
+    <div class="card" style="background: none; padding: 0;">
+      <img src="4.jpg" alt="сруннеик превратился в ката" class="gallery-img">
+      <p class="caption">сруннеик превратился в ката на 4 дня</p>
+    </div>
+
+  </div>
+</section>
+
+   <section>
+      <h2>ГДЕ НАЙТИ ТУНЕЧИКА</h2>
+      <div style="
+        background: linear-gradient(180deg, #f0e6ff, #d7c6ff); 
+        padding: 15px; 
+        border-radius: 12px; 
+        border: 4px solid var(--accent2);
+        line-height: 1.8;
+      ">
+        <p style="margin: 0; font-weight: 700;">
+          Ютуп: <a href="https://www.youtube.com/@Tunecik" target="_blank" style="color: var(--accent1); text-decoration: none; font-weight: 900;">https://www.youtube.com/@Tunecik</a>
+        </p>
+        <p style="margin: 0; font-weight: 700;">
+          Данатики: <a href="https://www.donationalerts.com/r/tunecik" target="_blank" style="color: var(--accent1); text-decoration: none; font-weight: 900;">https://www.donationalerts.com/r/tunecik</a>
+        </p>
+        <p style="margin: 0; font-weight: 700;">
+          Тг канал: <a href="https://t.me/tunechek" target="_blank" style="color: var(--accent1); text-decoration: none; font-weight: 900;">https://t.me/tunechek</a>
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>гостевая к нига — аставь паслание вашему пакорнаму слуге</h2>
+      <div class="guestbook">
+        <textarea id="guestText" placeholder="напеши чтонибуть милае кренжовое или просто &#39;срунечик бог&#39;..."></textarea>
+        <br>
+        <button class="btn btn-pink" onclick="leaveNote()">аставит след в естории</button>
+        <button class="btn btn-neon" onclick="celebrate()">Запустит сронфетти 🎉</button>
+
+        <div id="notes" style="margin-top:12px;"><div style="padding:8px; margin-bottom:6px; border-radius:8px; background:rgba(255,255,255,0.06);"><strong>паписик</strong>: тун ти бог
+
+тунечик</div></div>
+      </div>
+    </section>
+
+    <section style="margin-top:18px;">
+      <h2>Фан-клуб</h2>
+      <p>счетчек паписиков: <strong id="fans">2</strong> 💖</p>
+      <button class="btn btn-pink" onclick="addFan()">Добавить паписика</button>
+      <button class="btn" onclick="randomPraise()">получит случайнае наставление от гения</button>
+      <p id="praise" style="margin-top:10px; font-weight:700;">вечна можна сматрет на три вещи: как течет вада, как гарит агонь, как туненчирк видавливает паписикав с чатека</p>
+    </section>
+
+    <footer>
+      <p>Этот сайт зделан туненчиком в развликательних и инфармирующих целях © срайт Тунечика — 2025</p>
+      <p style="font-size:12px; opacity:0.7;">(ПС: Тунечик — это вымышленный персонаж. Не хачу патом имет праблем.)</p>
+    </footer>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+<script>
+  // Сохранение гостевых записей в localStorage — простой и милый
+  const notesDiv = document.getElementById('notes');
+  const notesKey = 'tunechik_guest_notes_v1';
+  const fansKey = 'tunechik_fans_v1';
+
+  function renderNotes(){
+    const raw = localStorage.getItem(notesKey) || '[]';
+    const arr = JSON.parse(raw);
+    if(arr.length === 0){ notesDiv.innerHTML = '<em>Пока что пусто — будь первым!</em>'; return; }
+    notesDiv.innerHTML = arr.map(n => `<div style="padding:8px; margin-bottom:6px; border-radius:8px; background:rgba(255,255,255,0.06);"><strong>${escapeHtml(n.name)}</strong>: ${escapeHtml(n.text)}</div>`).join('');
+  }
+
+  function leaveNote(){
+    const txt = document.getElementById('guestText').value.trim();
+    if(!txt){ alert('Пиши хоть што-то паписик 😊'); return; }
+    const name = prompt('Как подписать сообщение? (можно оставить "аноним")', 'паписик') || 'аноним';
+    const raw = localStorage.getItem(notesKey) || '[]';
+    const arr = JSON.parse(raw);
+    arr.unshift({ name, text: txt, time: Date.now() });
+    if(arr.length > 30) arr.pop();
+    localStorage.setItem(notesKey, JSON.stringify(arr));
+    document.getElementById('guestText').value = '';
+    renderNotes();
+    // лёгкая награда
+    celebrateSmall();
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"'`]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[s]));
+  }
+
+  // Fans
+  function renderFans(){
+    let count = parseInt(localStorage.getItem(fansKey) || '0', 10);
+    document.getElementById('fans').textContent = count;
+  }
+  function addFan(){
+    let count = parseInt(localStorage.getItem(fansKey) || '0', 10);
+    count += Math.floor(Math.random()*5) + 1; // произвольное увеличение — кринж
+    localStorage.setItem(fansKey, count);
+    renderFans();
+    randomPraise();
+  }
+
+  // random praise
+  const praises = [
+    "после туалета - падмывайся",
+    "не трат денги на неважние веши - лутще заданат туненчирку",
+    "гатовит пасту как настаящи италянец можна толка по видио туненчрика",
+    "не писди писдой не станеш паписдиш и перестанеш",
+    "вечна можна сматрет на три вещи: как течет вада, как гарит агонь, как туненчирк видавливает паписикав с чатека"
+  ];
+  function randomPraise(){
+    const p = praises[Math.floor(Math.random()*praises.length)];
+    document.getElementById('praise').textContent = p;
+  }
+
+  // confetti (микро)
+  function celebrate(){
+    // создаём много маленьких блоков снизу
+    const confetti = document.getElementById('confetti');
+    for(let i=0;i<80;i++){
+      const el = document.createElement('div');
+      el.style.position = 'absolute';
+      el.style.left = Math.random()*100 + '%';
+      el.style.top = '-10px';
+      el.style.width = (6+Math.random()*10) + 'px';
+      el.style.height = el.style.width;
+      el.style.background = ['#ff66b2','#fff200','#00ffee','#7effa1','#ffd6e6'][Math.floor(Math.random()*5)];
+      el.style.opacity = 0.95;
+      el.style.borderRadius = (Math.random()>0.5 ? '2px' : '50%');
+      el.style.transform = 'rotate(' + Math.random()*360 + 'deg)';
+      el.style.zIndex = 9999;
+      confetti.appendChild(el);
+      // animate
+      const duration = 2000 + Math.random()*2000;
+      el.animate([
+        { transform: `translateY(0) rotate(0deg)`, opacity:1 },
+        { transform: `translateY(${window.innerHeight + 200}px) rotate(${Math.random()*720}deg)`, opacity:0.8 }
+      ], { duration: duration, easing: 'cubic-bezier(.2,.7,.2,1)'});
+      setTimeout(()=> el.remove(), duration+50);
+    }
+  }
+  function celebrateSmall(){
+    for(let i=0;i<12;i++){
+      const el = document.createElement('div');
+      el.style.position = 'absolute';
+      el.style.left = (20 + Math.random()*60) + '%';
+      el.style.top = (20 + Math.random()*40) + '%';
+      el.style.width = (6+Math.random()*8) + 'px';
+      el.style.height = el.style.width;
+      el.style.background = ['#ff66b2','#fff200','#00ffee'][Math.floor(Math.random()*3)];
+      el.style.borderRadius = '50%';
+      el.style.opacity = 0.95;
+      el.style.zIndex = 9999;
+      document.body.appendChild(el);
+      const dur = 800 + Math.random()*400;
+      el.animate([
+        { transform: 'translateY(0) scale(1)', opacity:1 },
+        { transform: 'translateY(-80px) scale(.4)', opacity:0 }
+      ], { duration: dur, easing:'ease-out' });
+      setTimeout(()=> el.remove(), dur+20);
+    }
+  }
+
+  // Init
+  (function init(){
+    renderNotes();
+    renderFans();
+    randomPraise();
+
+    // tiny easter: click title to toggle dramatic mode
+    const title = document.querySelector('.title');
+    title.addEventListener('click', ()=> {
+      alert('Тунечик доволен.');
+      document.body.style.transition = 'filter .5s';
+      document.body.style.filter = 'contrast(1.2) saturate(1.15)'; 
+      setTimeout(()=> document.body.style.filter = '', 1500);
+    });
+  })();
+</script>
+
+</body></html>
